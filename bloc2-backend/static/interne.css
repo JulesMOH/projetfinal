@@ -1,0 +1,178 @@
+/* style des ecrans staff - palette violet/citron sur fond clair
+   meme identite que la borne (bloc 1) en moins charge */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+    --violet: #5e3a8c;
+    --violet-fonce: #432a64;
+    --citron: #e8c547;
+    --fond: #f7f5fb;
+    --fond-blanc: #ffffff;
+    --texte: #1f1730;
+    --gris: #6c637c;
+    --bordure: #e1dceb;
+    --erreur: #c0392b;
+}
+
+body {
+    font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+    background: var(--fond);
+    color: var(--texte);
+    min-height: 100vh;
+}
+
+a { color: var(--violet); }
+button {
+    cursor: pointer;
+    font-family: inherit;
+    background: var(--violet);
+    color: white;
+    border: 0;
+    padding: 8px 14px;
+    border-radius: 4px;
+}
+button:hover { background: var(--violet-fonce); }
+
+/* === connexion === */
+
+.page-connect {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: linear-gradient(135deg, var(--violet) 0%, var(--violet-fonce) 100%);
+}
+.bloc-connect {
+    background: var(--fond-blanc);
+    padding: 40px;
+    width: 100%;
+    max-width: 420px;
+    border-radius: 6px;
+    border-top: 4px solid var(--citron);
+}
+.enseigne {
+    color: var(--citron);
+    letter-spacing: 3px;
+    font-weight: 700;
+}
+.bloc-connect h1 {
+    margin: 6px 0 24px;
+}
+.bloc-connect label {
+    display: block;
+    margin-bottom: 12px;
+    color: var(--gris);
+    font-size: 0.9rem;
+}
+.bloc-connect input {
+    display: block;
+    width: 100%;
+    margin-top: 4px;
+    padding: 10px 12px;
+    border: 1px solid var(--bordure);
+    border-radius: 3px;
+    font-family: inherit;
+    font-size: 1rem;
+}
+.bloc-connect button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    font-weight: 600;
+}
+.msg-erreur {
+    background: #fde7e0;
+    color: var(--erreur);
+    padding: 10px 12px;
+    border-radius: 3px;
+    margin-bottom: 14px;
+    font-size: 0.9rem;
+}
+.aide-demo {
+    margin-top: 18px;
+    color: var(--gris);
+    font-style: italic;
+    font-size: 0.85rem;
+}
+.aide-demo code {
+    background: var(--fond);
+    padding: 1px 5px;
+    border-radius: 2px;
+}
+
+/* === bandeau + ecrans === */
+
+.bandeau {
+    background: var(--violet);
+    color: white;
+    padding: 14px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.bandeau h1 { font-size: 1.2rem; }
+.bandeau nav span { margin-right: 14px; }
+.bandeau nav a { color: var(--citron); }
+
+.bloc { padding: 24px 32px; }
+.bloc h2 { margin-bottom: 16px; }
+
+.liens {
+    list-style: none;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+.liens a {
+    background: var(--fond-blanc);
+    border: 1px solid var(--bordure);
+    padding: 14px 22px;
+    border-radius: 4px;
+    text-decoration: none;
+    color: var(--texte);
+    font-weight: 600;
+}
+.liens a:hover { background: var(--citron); color: var(--texte); }
+
+/* table cuisine */
+.cadre {
+    width: 100%;
+    background: var(--fond-blanc);
+    border-collapse: collapse;
+    margin-top: 12px;
+}
+.cadre th, .cadre td {
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--bordure);
+}
+.cadre thead { background: var(--fond); }
+
+/* liste comptoir */
+.liste-cmd {
+    list-style: none;
+    margin-top: 12px;
+}
+.liste-cmd li {
+    background: var(--fond-blanc);
+    padding: 14px 16px;
+    margin-bottom: 8px;
+    border-radius: 3px;
+    border-left: 4px solid var(--citron);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* responsive simple */
+@media (max-width: 600px) {
+    .bandeau { flex-direction: column; align-items: flex-start; gap: 6px; padding: 12px 14px; }
+    .bloc { padding: 14px; }
+    .cadre thead { display: none; }
+    .cadre tr { display: block; border-bottom: 1px solid var(--bordure); margin-bottom: 8px; padding: 6px 0; }
+    .cadre td { display: block; padding: 4px 0; }
+}

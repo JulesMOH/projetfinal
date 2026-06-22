@@ -1,0 +1,24 @@
+# back-office PHP (bloc 2) - jules
+# image multi-stage pour avoir une image finale plus legere
+
+FROM composer:2 AS deps
+WORKDIR /build
+# (pas de composer.json pour le moment, je telecharge juste rien)
+# on garde l'etape au cas ou j'aurais besoin de monolog/etc plus tard
+RUN echo "(pas de deps composer pour l'instant)"
+
+FROM php:8.3-fpm-alpine
+RUN docker-php-ext-install pdo pdo_mysql opcache
+
+# user non-root
+RUN addgroup -g 3400 comptoir && adduser -D -H -u 3400 -G comptoir comptoir
+
+WORKDIR /var/www/back
+COPY --chown=comptoir:comptoir bloc2-backend/ /var/www/back/
+
+# le schema sql ne sert que pour init mysql, pas dans l'image php
+RUN rm -f /var/www/back/schema.sql
+
+USER comptoir
+EXPOSE 9000
+CMD ["php-fpm"]

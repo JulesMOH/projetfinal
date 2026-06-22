@@ -1,0 +1,61 @@
+services:
+  proxy:
+    build:
+      context: ..
+      dockerfile: bloc5-devops/docker/Dockerfile.proxy
+    image: jules-wakdo/proxy
+    container_name: compteur_proxy
+    ports:
+      - "80:80"
+    depends_on:
+      back:
+        condition: service_started
+    networks:
+      - compteur_net
+    restart: unless-stopped
+
+  back:
+    build:
+      context: ..
+      dockerfile: bloc5-devops/docker/Dockerfile.back
+    image: jules-wakdo/back
+    container_name: compteur_back
+    environment:
+      DB_HOTE: bdd
+      DB_BASE: ${DB_BASE}
+      DB_USER: ${DB_USER}
+      DB_CLE: ${DB_CLE}
+    depends_on:
+      bdd:
+        condition: service_healthy
+    networks:
+      - compteur_net
+    restart: unless-stopped
+
+  bdd:
+    image: mysql:8.0
+    container_name: compteur_bdd
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT}
+      MYSQL_DATABASE: ${DB_BASE}
+      MYSQL_USER: ${DB_USER}
+      MYSQL_PASSWORD: ${DB_CLE}
+    volumes:
+      - compteur_data:/var/lib/mysql
+      - ../bloc2-backend/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p$$MYSQL_ROOT_PASSWORD"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    networks:
+      - compteur_net
+    restart: unless-stopped
+
+volumes:
+  compteur_data:
+
+networks:
+  compteur_net:
+    driver: bridge
